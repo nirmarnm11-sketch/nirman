@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Bootstrap — My ePortfolio</title>
+
+  <!-- Bootstrap CSS + Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+  <style>
+    :root{
+      --primary: #6f42c1;
+      --accent: #0d6efd;
+      --muted: #6c757d;
+      --glass: rgba(255,255,255,0.85);
+      --radius: .8rem;
+    }
+    body{
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      background: linear-gradient(180deg,#f7f9ff 0%, #f2f5fb 100%);
+      color: #0f1724;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    /* Navbar */
+    .site-nav{ background: transparent; padding-top: .75rem; padding-bottom: .75rem; }
+    .brand-badge{ background: linear-gradient(90deg,var(--primary),var(--accent)); color:#fff; padding:.35rem .6rem; border-radius:.45rem; font-weight:700; }
+
+    /* Hero */
+    header.hero{
+      background: linear-gradient(135deg,var(--accent),var(--primary));
+      color:#fff;
+      padding:2.75rem 1rem;
+      border-radius:.9rem;
+      box-shadow: 0 12px 36px rgba(13,110,253,0.12);
+      margin: 1.25rem 0;
+    }
+    .hero .title{ font-weight:700; letter-spacing:.2px; }
+    .hero .avatar{ width:84px;height:84px;border-radius:50%;border:3px solid rgba(255,255,255,0.12); object-fit:cover; background:#fff; }
+
+    /* Cards & examples */
+    .feature-card{ border-radius:var(--radius); border:0; background:var(--glass); box-shadow: 0 6px 18px rgba(12,20,40,0.06); }
+    .example-box{ border-radius:.6rem; padding:1rem; background:#fff; border:1px solid rgba(15,23,42,0.04); }
+    pre.code{ background:#0b1220;color:#e6eef8;padding:1rem;border-radius:.5rem;overflow:auto; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace; font-size:.9rem; }
+
+    /* run area */
+    .run-area{ border-radius:.5rem; border:1px dashed rgba(15,23,42,0.06); min-height:120px; padding:1rem; background:#fff; }
+
+    footer.site-footer{ color:#64748b; padding:1.5rem 0; margin-top:2rem; text-align:center; }
+
+    @media(min-width:992px){ header.hero{ padding:3.5rem 2rem; } .hero .avatar{ width:108px;height:108px; } }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="container site-nav">
+    <div class="d-flex justify-content-between align-items-center">
+      <div class="d-flex align-items-center gap-3">
+        <div class="brand-badge">nirmarn</div>
+        <div class="d-none d-md-block text-muted small">CET138 • Full Stack Development</div>
+      </div>
+      <div>
+        <a href="index.html" class="btn btn-sm btn-outline-secondary me-2"><i class="bi bi-house-door"></i> Home</a>
+        <a href="fullstack.html" class="btn btn-sm btn-outline-primary"><i class="bi bi-layers"></i> Full Stack</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header class="hero container text-center">
+    <div class="row justify-content-center">
+      <div class="col-lg-10">
+        <img class="avatar mb-3" src="https://placehold.co/200x200/ffffff/cccccc?text=You" alt="avatar">
+        <div class="kicker small mb-2" style="opacity:.95">Bootstrap • Components & Patterns</div>
+        <h1 class="display-6 title mb-2">Design beautiful, responsive UIs with Bootstrap</h1>
+        <p class="lead mb-3" style="opacity:.95">Quick reference, live examples, and small interactive demos you can reuse in your projects.</p>
+        <div class="d-flex justify-content-center gap-2">
+          <a href="#components" class="btn btn-light btn-sm"><i class="bi bi-grid-3x3-gap me-1"></i> Components</a>
+          <a href="#live" class="btn btn-outline-light btn-sm"><i class="bi bi-play-circle me-1"></i> Live demo</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container mb-5">
+    <div class="row g-4">
+      <div class="col-lg-8">
+        <div id="components" class="card feature-card p-4 mb-4">
+          <div class="d-flex gap-3">
+            <div class="fs-3 text-primary"><i class="bi bi-bootstrap-fill"></i></div>
+            <div>
+              <h4 class="mb-1">Bootstrap overview</h4>
+              <p class="mb-0 text-muted">Bootstrap provides a responsive grid, ready-made components and small JS plugins (modals, toasts, dropdowns). Use utility classes to adjust spacing, color and layout quickly.</p>
+            </div>
+          </div>
+
+          <hr class="my-3">
+
+          <div class="row g-3">
+            <div class="col-md-6">
+              <div class="example-box">
+                <h6 class="mb-2">Buttons</h6>
+                <div class="mb-2">
+                  <button class="btn btn-primary me-1">Primary</button>
+                  <button class="btn btn-outline-primary me-1">Outline</button>
+                  <button class="btn btn-sm btn-success me-1"><i class="bi bi-check-circle"></i> Small</button>
+                </div>
+                <div class="small text-muted">Use contextual classes: .btn-primary, .btn-success, .btn-outline-*</div>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <div class="example-box">
+                <h6 class="mb-2">Alerts</h6>
+                <div class="alert alert-info d-flex align-items-start" role="alert">
+                  <i class="bi bi-info-circle-fill me-2 fs-4"></i>
+                  <div>
+                    <strong>Info:</strong> Bootstrap alerts support dismissal and different contexts.
+                    <div class="mt-2">
+                      <button class="btn btn-sm btn-outline-primary" data-bs-toggle="collapse" data-bs-target="#alertMore">More</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div id="alertMore" class="collapse small text-muted">You can show/hide content with collapse or use modal dialogs for richer interactions.</div>
+              </div>
+            </div>
+
+            <div class="col-12">
+              <div class="example-box">
+                <h6 class="mb-2">Grid example</h6>
+                <div class="row g-2">
+                  <div class="col-md-4"><div class="p-3 bg-light border rounded">Column 1</div></div>
+                  <div class="col-md-4"><div class="p-3 bg-primary text-white border rounded">Column 2</div></div>
+                  <div class="col-md-4"><div class="p-3 bg-light border rounded">Column 3</div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card feature-card p-4 mb-4">
+          <h5 class="mb-3">Code snippet — copy and reuse</h5>
+          <div class="d-flex justify-content-between align-items-start mb-2">
+            <small class="text-muted">Example: responsive card</small>
+            <button id="copyBtn" class="btn btn-sm btn-outline-secondary"><i class="bi bi-clipboard"></i> Copy</button>
+          </div>
+
+          <pre id="snippet" class="code">&lt;div class="card"&gt;
+  &lt;img src="..." class="card-img-top" alt="..."&gt;
+  &lt;div class="card-body"&gt;
+    &lt;h5 class="card-title"&gt;Card title&lt;/h5&gt;
+    &lt;p class="card-text"&gt;Quick card description.&lt;/p&gt;
+    &lt;a href="#" class="btn btn-primary"&gt;Action&lt;/a&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre>
+        </div>
+
+        <!-- Live demo: Modal + Toast -->
+        <div id="live" class="card feature-card p-4 mb-4">
+          <h5 class="mb-2">Live demo — Modal & Toast</h5>
+          <p class="small text-muted mb-3">Open a modal and show a toast notification (Bootstrap JS used).</p>
+
+          <div class="d-flex gap-2 mb-3">
+            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal"><i class="bi bi-window-stack me-1"></i> Open Modal</button>
+            <button id="showToast" class="btn btn-outline-primary">Show Toast</button>
+          </div>
+
+          <!-- modal -->
+          <div class="modal fade" id="exampleModal" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h6 class="modal-title">Modal title</h6>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                  <p class="small text-muted">This is a simple modal. It demonstrates how to place forms, links or details inside a dialog.</p>
+                  <form id="sampleForm" class="row g-2">
+                    <div class="col-12">
+                      <label class="form-label small">Email</label>
+                      <input type="email" required class="form-control form-control-sm" placeholder="you@example.com">
+                    </div>
+                    <div class="col-12 text-end">
+                      <button type="submit" class="btn btn-primary btn-sm">Submit</button>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- toast -->
+          <div class="position-fixed bottom-0 end-0 p-3" style="z-index:1200">
+            <div id="liveToast" class="toast align-items-center text-bg-primary border-0" role="alert" aria-live="assertive" aria-atomic="true">
+              <div class="d-flex">
+                <div class="toast-body">Saved — your demo action completed.</div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="text-end">
+          <a href="index.html" class="btn btn-outline-secondary btn-sm">&larr; Back to Home</a>
+        </div>
+      </div>
+
+      <aside class="col-lg-4">
+        <div class="card feature-card p-3 mb-3">
+          <h6 class="mb-2">Why use Bootstrap?</h6>
+          <ul class="small text-muted mb-0">
+            <li>Speed up layout and UI development with a robust grid and components.</li>
+            <li>Well-documented and widely adopted — many examples and patterns available.</li>
+            <li>Works well with utility-first approaches and custom theming.</li>
+          </ul>
+        </div>
+
+        <div class="card feature-card p-3 mb-3">
+          <h6 class="mb-2">Quick links</h6>
+          <ul class="small mb-0">
+            <li><a href="https://getbootstrap.com/docs/5.3/getting-started/introduction/" target="_blank" rel="noopener">Bootstrap Docs</a></li>
+            <li><a href="https://icons.getbootstrap.com/" target="_blank" rel="noopener">Bootstrap Icons</a></li>
+            <li><a href="https://developer.mozilla.org/en-US/docs/Web/Accessibility" target="_blank" rel="noopener">Accessibility basics</a></li>
+          </ul>
+        </div>
+
+        <div class="card feature-card p-3">
+          <h6 class="mb-2">Try this</h6>
+          <div class="small text-muted">Copy the snippet above into a file and paste into one of your projects. Tweak classes to experiment with spacing, color and responsive behaviour.</div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="d-flex justify-content-center gap-3 mb-2">
+        <a class="text-decoration-none text-muted" href="#"><i class="bi bi-github"></i> GitHub</a>
+        <a class="text-decoration-none text-muted" href="#"><i class="bi bi-linkedin"></i> LinkedIn</a>
+      </div>
+      <div class="small">© 2025 My ePortfolio — CET138 • Bootstrap examples</div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    // Copy snippet
+    document.getElementById('copyBtn').addEventListener('click', async () => {
+      const text = document.getElementById('snippet').innerText;
+      try {
+        await navigator.clipboard.writeText(text);
+        const btn = document.getElementById('copyBtn');
+        btn.innerHTML = '<i class="bi bi-check2"></i> Copied';
+        setTimeout(() => btn.innerHTML = '<i class="bi bi-clipboard"></i> Copy', 1400);
+      } catch (e) {
+        alert('Copy failed — select and copy manually.');
+      }
+    });
+
+    // Show toast
+    document.getElementById('showToast').addEventListener('click', () => {
+      const toastEl = document.getElementById('liveToast');
+      const toast = new bootstrap.Toast(toastEl);
+      toast.show();
+    });
+
+    // Small demo: handle modal form submit
+    document.getElementById('sampleForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      const modal = bootstrap.Modal.getInstance(document.getElementById('exampleModal'));
+      modal.hide();
+      const toastEl = document.getElementById('liveToast');
+      const toast = new bootstrap.Toast(toastEl);
+      toast.show();
+    });
+  </script>
+</body>
+</html>

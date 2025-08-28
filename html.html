@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>HTML - My ePortfolio</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    :root{
+      --accent-1: #0d6efd;
+      --accent-2: #6f42c1;
+      --muted: #6c757d;
+      --card-bg: #ffffff;
+      --page-bg: linear-gradient(180deg,#f8fbff 0%, #f4f7fb 100%);
+    }
+    html,body{height:100%;}
+    body{
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: var(--page-bg);
+      color:#1f2937;
+    }
+
+    header.page-header{
+      background: linear-gradient(135deg,var(--accent-1),var(--accent-2));
+      color:#fff;
+      padding:3.25rem 1rem;
+      border-bottom-left-radius:1.25rem;
+      border-bottom-right-radius:1.25rem;
+      box-shadow: 0 12px 40px rgba(13,110,253,0.12);
+      margin-bottom:1.5rem;
+    }
+    header .kicker{
+      opacity:.95;
+      font-weight:600;
+      letter-spacing:.3px;
+    }
+    header p.lead{opacity:.95;}
+
+    .content-card{
+      border-radius:.75rem;
+      border:0;
+      box-shadow: 0 6px 20px rgba(17,24,39,0.06);
+      background: linear-gradient(180deg, rgba(255,255,255,0.9), rgba(250,250,255,0.9));
+    }
+
+    pre.code {
+      background:#0b1220;
+      color:#e6eef8;
+      padding:1rem;
+      border-radius:.5rem;
+      overflow:auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, "Roboto Mono", "Courier New", monospace;
+      font-size:0.9rem;
+    }
+
+    .example-box{
+      border:1px solid rgba(15,23,42,0.06);
+      border-radius:.5rem;
+      padding:1rem;
+      background: #fff;
+    }
+
+    .run-area{
+      border:1px dashed rgba(15,23,42,0.06);
+      height:200px;
+      border-radius:.5rem;
+      overflow:auto;
+      background:#fff;
+    }
+
+    footer.site-footer{
+      color:#94a3b8;
+      padding:1.25rem 0;
+      margin-top:2rem;
+      text-align:center;
+    }
+
+    @media (min-width:992px){
+      header.page-header{ padding:4rem 2rem; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="page-header text-center">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-8">
+          <div class="kicker mb-2">HTML • Fundamentals & Examples</div>
+          <h1 class="display-6 mb-2">HTML — Structure your web pages with meaning</h1>
+          <p class="lead mb-3">Short, practical explanations and an interactive example you can edit and run in the browser.</p>
+          <div class="d-flex justify-content-center gap-2">
+            <a class="btn btn-light btn-sm" href="index.html">← Back to Portfolio</a>
+            <a class="btn btn-outline-light btn-sm" href="https://developer.mozilla.org/en-US/docs/Web/HTML" target="_blank" rel="noopener">MDN HTML Guide</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container mb-5">
+    <div class="row g-4">
+      <div class="col-lg-8">
+        <div class="card content-card p-4">
+          <h2 class="mb-3">What is HTML?</h2>
+          <p class="text-muted">HTML (HyperText Markup Language) provides semantic structure for content on the web — headings, paragraphs, lists, links, images and forms. Using semantic elements improves accessibility and SEO.</p>
+
+          <h3 class="mt-4">Key semantic elements</h3>
+          <ul class="mb-3">
+            <li><strong>&lt;header&gt;</strong> — Intro or navigation area for a page/section</li>
+            <li><strong>&lt;main&gt;</strong> — Primary content of the document</li>
+            <li><strong>&lt;article&gt;</strong> — Self-contained content (blog post, card)</li>
+            <li><strong>&lt;section&gt;</strong> — Thematic grouping of content</li>
+            <li><strong>&lt;footer&gt;</strong> — Page or section footer</li>
+          </ul>
+
+          <h3 class="mt-4">Accessible images & links</h3>
+          <p class="text-muted mb-0">Always include descriptive <code>alt</code> text for images and meaningful link text (avoid "click here").</p>
+        </div>
+
+        <div class="card content-card p-4 mt-4">
+          <h3>Working Example — edit and run</h3>
+          <p class="text-muted">Modify the HTML in the editor and click "Run" to preview it below. This is useful for trying small snippets safely.</p>
+
+          <div class="row g-3">
+            <div class="col-12">
+              <label class="form-label small">HTML editor</label>
+              <textarea id="htmlEditor" class="form-control" rows="8" aria-label="HTML editor">// Simple demo: heading, paragraph and a list
+&lt;article&gt;
+  &lt;h2&gt;Welcome to my demo&lt;/h2&gt;
+  &lt;p&gt;This example shows basic semantic HTML and links.&lt;/p&gt;
+  &lt;ul&gt;
+    &lt;li&gt;HTML is the document structure&lt;/li&gt;
+    &lt;li&gt;Use &lt;strong&gt;semantic&lt;/strong&gt; elements for clarity&lt;/li&gt;
+  &lt;/ul&gt;
+  &lt;a href="https://developer.mozilla.org" target="_blank" rel="noopener"&gt;Learn more on MDN&lt;/a&gt;
+&lt;/article&gt;</textarea>
+            </div>
+
+            <div class="col-auto d-flex align-items-end gap-2">
+              <button id="runBtn" class="btn btn-primary">Run</button>
+              <button id="resetBtn" class="btn btn-outline-secondary">Reset</button>
+            </div>
+
+            <div class="col-12">
+              <label class="form-label small">Preview</label>
+              <div class="run-area" id="preview" aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card content-card p-4 mt-4">
+          <h3>Example: Basic HTML template</h3>
+          <pre class="code">&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+  &lt;head&gt;
+    &lt;meta charset="utf-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+    &lt;title&gt;Page title&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;header&gt;&lt;h1&gt;Site Title&lt;/h1&gt;&lt;/header&gt;
+    &lt;main&gt;&lt;p&gt;Primary content&lt;/p&gt;&lt;/main&gt;
+    &lt;footer&gt;&lt;small&gt;© 2025&lt;/small&gt;&lt;/footer&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</pre>
+        </div>
+      </div>
+
+      <aside class="col-lg-4">
+        <div class="card content-card p-3">
+          <h5>Best practices</h5>
+          <ul class="small text-muted mb-0">
+            <li>Use semantic elements for clarity and accessibility.</li>
+            <li>Keep content structured (headings, lists, paragraphs).</li>
+            <li>Provide alt text for images and labels for form controls.</li>
+            <li>Validate with a validator and test with a screen reader.</li>
+          </ul>
+        </div>
+
+        <div class="card content-card p-3 mt-3">
+          <h5>Quick reference</h5>
+          <dl class="row small mb-0">
+            <dt class="col-5">&lt;nav&gt;</dt><dd class="col-7">Navigation links</dd>
+            <dt class="col-5">&lt;figure&gt;</dt><dd class="col-7">Images with captions</dd>
+            <dt class="col-5">&lt;form&gt;</dt><dd class="col-7">Collect user input</dd>
+          </dl>
+        </div>
+
+        <div class="card content-card p-3 mt-3">
+          <h6>Resources</h6>
+          <ul class="small mb-0">
+            <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML" target="_blank" rel="noopener">MDN — HTML</a></li>
+            <li><a href="https://web.dev/learn/" target="_blank" rel="noopener">web.dev — Learning</a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="small">© 2025 My ePortfolio — CET138 • HTML reference and examples</div>
+    </div>
+  </footer>
+
+  <script>
+    // Simple run/reset behavior for the editable demo
+    (function(){
+      const editor = document.getElementById('htmlEditor');
+      const preview = document.getElementById('preview');
+      const runBtn = document.getElementById('runBtn');
+      const resetBtn = document.getElementById('resetBtn');
+
+      const defaultContent = editor.value;
+
+      function sanitizeAndRender(html){
+        // Basic sanitization: remove script tags to avoid running arbitrary JS in preview
+        const cleaned = html.replace(/<\s*script[^>]*>[\s\S]*?<\s*\/\s*script\s*>/gi, '');
+        preview.innerHTML = cleaned;
+      }
+
+      runBtn.addEventListener('click', ()=> sanitizeAndRender(editor.value));
+      resetBtn.addEventListener('click', ()=> {
+        editor.value = defaultContent;
+        sanitizeAndRender(defaultContent);
+      });
+
+      // Render initial content
+      sanitizeAndRender(editor.value);
+    })();
+  </script>
+</body>
+</html>

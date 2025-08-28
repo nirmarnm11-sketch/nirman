@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS - My ePortfolio</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --muted: #6c757d;
+      --accent: #0d6efd;
+      --accent-2: #6f42c1;
+      --success: #20c997;
+      --radius: 12px;
+      --gap: 1rem;
+    }
+
+    html,body{height:100%; background: linear-gradient(180deg,var(--bg),#eef3fb); color:#0f1724;}
+    body{font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; -webkit-font-smoothing:antialiased;}
+
+    /* Header */
+    header.site-header{
+      background: linear-gradient(90deg,var(--accent),var(--accent-2));
+      color:#fff;
+      padding:2.25rem 1rem;
+      border-radius: .9rem;
+      box-shadow: 0 10px 40px rgba(13,110,253,0.10);
+      margin: 1.25rem 0;
+    }
+    header .title{ font-weight:700; letter-spacing:.2px; margin-bottom:.25rem; }
+    header .sub{ opacity:.95; }
+
+    /* Page layout */
+    main.container{ margin-bottom:2.5rem; }
+    .content-card{ background:var(--card); border-radius:var(--radius); padding:1.25rem; box-shadow: 0 6px 20px rgba(15,23,42,0.06); }
+
+    /* Palette & demo */
+    .palette { display:flex; gap:.6rem; align-items:center; flex-wrap:wrap; }
+    .swatch{ width:48px; height:48px; border-radius:8px; box-shadow: 0 6px 18px rgba(12,20,40,0.04); border:1px solid rgba(15,23,42,0.03); }
+    .demo-box { padding:1rem; border-radius:10px; color:#fff; text-align:center; min-height:80px; display:flex; align-items:center; justify-content:center; font-weight:600; }
+
+    pre.code { background:#0b1220; color:#e6eef8; padding:1rem; border-radius:.5rem; overflow:auto; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace; font-size:.9rem; }
+
+    .controls label{ font-size:.85rem; color:var(--muted); }
+    .controls input[type="color"]{ width:56px; height:36px; border-radius:8px; border:0; padding:0; }
+
+    footer.site-footer{ text-align:center; color:var(--muted); padding:1.25rem 0; margin-top:1.25rem; }
+
+    @media(min-width:992px){
+      header.site-header{ padding:3rem 2rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header container text-center">
+    <div class="row justify-content-center">
+      <div class="col-lg-10">
+        <div class="title display-6">CSS — Styling & Layout</div>
+        <p class="sub lead">Practical examples, modern patterns and a small interactive demo to try styles live.</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="row g-4">
+      <section class="col-lg-8">
+        <article class="content-card mb-4">
+          <h4 class="mb-2">What is CSS?</h4>
+          <p class="text-muted">CSS (Cascading Style Sheets) controls appearance — colors, spacing, layout and responsive rules. Use semantic HTML and layer styles with variables and utility classes for maintainable design.</p>
+
+          <h6 class="mt-3">CSS Variables (custom properties)</h6>
+          <p class="small text-muted mb-2">Variables make theming and reuse simple. Example below updates colors used in the demo.</p>
+
+          <pre class="code" id="cssSnippet">
+:root{
+  --accent: #0d6efd;
+  --accent-2: #6f42c1;
+  --success: #20c997;
+}
+.demo-box { background: var(--accent); }
+          </pre>
+        </article>
+
+        <article class="content-card mb-4">
+          <h5 class="mb-2">Live demo — change colors</h5>
+          <p class="small text-muted">Use the color pickers to update the CSS variables used by the preview boxes. The snippet above will update automatically.</p>
+
+          <div class="row align-items-center">
+            <div class="col-md-6 mb-3">
+              <div class="controls d-flex gap-3 align-items-center flex-wrap">
+                <div>
+                  <label for="accent">Accent</label><br>
+                  <input id="accent" type="color" value="#0d6efd" title="Accent color">
+                </div>
+                <div>
+                  <label for="accent2">Accent 2</label><br>
+                  <input id="accent2" type="color" value="#6f42c1" title="Accent 2">
+                </div>
+                <div>
+                  <label for="success">Success</label><br>
+                  <input id="success" type="color" value="#20c997" title="Success">
+                </div>
+                <button id="reset" class="btn btn-sm btn-outline-secondary">Reset</button>
+              </div>
+            </div>
+
+            <div class="col-md-6 text-md-end">
+              <div class="palette" aria-hidden="true">
+                <div class="swatch" id="sw1" style="background:var(--accent)"></div>
+                <div class="swatch" id="sw2" style="background:var(--accent-2)"></div>
+                <div class="swatch" id="sw3" style="background:var(--success)"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row mt-3 g-3">
+            <div class="col-md-6">
+              <div id="previewPrimary" class="demo-box" style="background:var(--accent)">Primary Box</div>
+            </div>
+            <div class="col-md-6">
+              <div id="previewSecondary" class="demo-box" style="background:var(--accent-2)">Secondary Box</div>
+            </div>
+            <div class="col-12">
+              <div id="previewSuccess" class="demo-box mt-3" style="background:var(--success)">Success / Status</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="content-card">
+          <h5 class="mb-2">Example: Responsive card</h5>
+          <p class="small text-muted mb-2">A simple responsive card using Bootstrap utilities and a little custom CSS.</p>
+          <pre class="code">
+&lt;div class="card"&gt;
+  &lt;img src="..." class="card-img-top" alt="..."&gt;
+  &lt;div class="card-body"&gt;
+    &lt;h5 class="card-title"&gt;Card title&lt;/h5&gt;
+    &lt;p class="card-text"&gt;Quick card description.&lt;/p&gt;
+    &lt;a href="#" class="btn btn-primary"&gt;Action&lt;/a&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+          </pre>
+          <div class="mt-3">
+            <a href="index.html" class="btn btn-outline-secondary btn-sm">&larr; Back to Home</a>
+          </div>
+        </article>
+      </section>
+
+      <aside class="col-lg-4">
+        <div class="content-card mb-3">
+          <h6 class="mb-2">Best practices</h6>
+          <ul class="small text-muted mb-0">
+            <li>Prefer semantic HTML and style with classes.</li>
+            <li>Use CSS variables for theme tokens (colors, spacing, radii).</li>
+            <li>Keep styles modular and avoid deep selector specificity.</li>
+            <li>Test responsiveness and keyboard accessibility.</li>
+          </ul>
+        </div>
+
+        <div class="content-card mb-3">
+          <h6 class="mb-2">Quick reference</h6>
+          <dl class="row small mb-0">
+            <dt class="col-5">display</dt><dd class="col-7">Control layout (block, inline, grid, flex)</dd>
+            <dt class="col-5">gap</dt><dd class="col-7">Spacing between items in grid/flex</dd>
+            <dt class="col-5">@media</dt><dd class="col-7">Responsive breakpoints</dd>
+          </dl>
+        </div>
+
+        <div class="content-card">
+          <h6 class="mb-2">Resources</h6>
+          <ul class="small mb-0">
+            <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS" target="_blank" rel="noopener">MDN — CSS</a></li>
+            <li><a href="https://web.dev/learn/css/" target="_blank" rel="noopener">web.dev — Learn CSS</a></li>
+            <li><a href="https://getbootstrap.com/docs/5.3/getting-started/introduction/" target="_blank" rel="noopener">Bootstrap docs</a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="small">© 2025 My ePortfolio | CET138 Full Stack Development</div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    // Interactive demo: update CSS variables and snippet
+    (function(){
+      const inputs = {
+        accent: document.getElementById('accent'),
+        accent2: document.getElementById('accent2'),
+        success: document.getElementById('success')
+      };
+      const sw1 = document.getElementById('sw1');
+      const sw2 = document.getElementById('sw2');
+      const sw3 = document.getElementById('sw3');
+      const snippet = document.getElementById('cssSnippet');
+      const resetBtn = document.getElementById('reset');
+
+      function updateVars(){
+        document.documentElement.style.setProperty('--accent', inputs.accent.value);
+        document.documentElement.style.setProperty('--accent-2', inputs.accent2.value);
+        document.documentElement.style.setProperty('--success', inputs.success.value);
+        sw1.style.background = inputs.accent.value;
+        sw2.style.background = inputs.accent2.value;
+        sw3.style.background = inputs.success.value;
+        snippet.textContent = `:root{\n  --accent: ${inputs.accent.value};\n  --accent-2: ${inputs.accent2.value};\n  --success: ${inputs.success.value};\n}\n.demo-box { background: var(--accent); }`;
+      }
+
+      Object.values(inputs).forEach(i => i.addEventListener('input', updateVars));
+      resetBtn.addEventListener('click', () => {
+        inputs.accent.value = '#0d6efd';
+        inputs.accent2.value = '#6f42c1';
+        inputs.success.value = '#20c997';
+        updateVars();
+      });
+
+      // initialize
+      updateVars();
+    })();
+  </script>
+</body>
+</html>
